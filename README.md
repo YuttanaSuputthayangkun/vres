@@ -39,7 +39,7 @@ vres -R -o out -f "{source_name}-small" videos/
 | `-q, --quiet` | `VRES_QUIET` | off | Only print errors. |
 | `--json` | `VRES_JSON` | off | Print a JSON summary to stdout when done (status lines move to stderr). |
 
-With `--json`, stdout contains only an object with `converted`, `skipped` and `failed` lists. Each entry has `src` and `dst`; skipped entries add a `reason` (`matches_output_format`, `too_short` with `height`/`target`, or `output_exists`), and failed entries add an `error` message.
+With `--json`, stdout contains only an object with `converted`, `skipped` and `failed` lists. Each entry has `src` and `dst`; skipped entries add a `reason` (`matches_output_format`, `too_short` with `height`/`target`, `already_target_height`, or `output_exists`), and failed entries add an `error` message.
 
 Files are skipped when they're shorter than the target height (no upscaling), when the output already exists, or when they look like a previous output (e.g. `clip_720.mp4`).
 

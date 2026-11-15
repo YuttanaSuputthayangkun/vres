@@ -76,6 +76,9 @@ impl Reporter for Console {
             SkipReason::TooShort { height, target } => self.status(format_args!(
                 "skip {src}: height {height} is less than {target}"
             )),
+            SkipReason::AlreadyTargetHeight => {
+                self.status(format_args!("skip {src}: already at target height"))
+            }
             SkipReason::OutputExists => self.status(format_args!(
                 "skip {src}: {} exists (use --overwrite)",
                 skipped.dst.display()
@@ -140,6 +143,7 @@ fn summary_json(summary: &Summary) -> Value {
                     value["target"] = json!(target);
                     "too_short"
                 }
+                SkipReason::AlreadyTargetHeight => "already_target_height",
                 SkipReason::OutputExists => "output_exists",
             };
             value["reason"] = json!(reason);

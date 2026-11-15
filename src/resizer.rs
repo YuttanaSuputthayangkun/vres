@@ -159,6 +159,9 @@ impl Resizer {
                 target: self.height,
             }));
         }
+        if probe.height == self.height {
+            return Ok(Some(SkipReason::AlreadyTargetHeight));
+        }
 
         if dst.exists() && !self.overwrite {
             return Ok(Some(SkipReason::OutputExists));

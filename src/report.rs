@@ -11,6 +11,8 @@ pub enum SkipReason {
     MatchesOutputFormat,
     /// The source is shorter than the target height; videos are never upscaled.
     TooShort { height: u32, target: u32 },
+    /// The source is already at the target height.
+    AlreadyTargetHeight,
     /// The output file already exists and overwriting is off.
     OutputExists,
 }
