@@ -22,6 +22,7 @@ pub struct Resizer {
     format: String,
     recursive: bool,
     include_outputs: bool,
+    include_same_height: bool,
     overwrite: bool,
     output_pattern: Regex,
 }
@@ -159,7 +160,7 @@ impl Resizer {
                 target: self.height,
             }));
         }
-        if probe.height == self.height {
+        if probe.height == self.height && !self.include_same_height {
             return Ok(Some(SkipReason::AlreadyTargetHeight));
         }
 
@@ -197,6 +198,7 @@ pub struct ResizerBuilder {
     format: String,
     recursive: bool,
     include_outputs: bool,
+    include_same_height: bool,
     overwrite: bool,
 }
 
@@ -209,6 +211,7 @@ impl Default for ResizerBuilder {
             format: DEFAULT_FORMAT.to_string(),
             recursive: false,
             include_outputs: false,
+            include_same_height: false,
             overwrite: false,
         }
     }
@@ -254,6 +257,13 @@ impl ResizerBuilder {
         self
     }
 
+    /// Also process inputs already at the target height (they are still
+    /// re-encoded, e.g. to change the frame rate).
+    pub fn include_same_height(mut self, include_same_height: bool) -> Self {
+        self.include_same_height = include_same_height;
+        self
+    }
+
     /// Overwrite existing output files instead of skipping them.
     pub fn overwrite(mut self, overwrite: bool) -> Self {
         self.overwrite = overwrite;
@@ -274,6 +284,7 @@ impl ResizerBuilder {
             format: self.format,
             recursive: self.recursive,
             include_outputs: self.include_outputs,
+            include_same_height: self.include_same_height,
             overwrite: self.overwrite,
             output_pattern,
         })

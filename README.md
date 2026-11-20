@@ -35,13 +35,14 @@ vres -R -o out -f "{source_name}-small" videos/
 | `-f, --format` | `VRES_FORMAT` | `{source_name}_{height}` | Output file name; the source extension is kept. |
 | `-R, --recursive` | `VRES_RECURSIVE` | off | Scan subdirectories too. |
 | `--include-outputs` | `VRES_INCLUDE_OUTPUTS` | off | Also process files that already match the output name at the current height. |
+| `--include-same-height` | `VRES_INCLUDE_SAME_HEIGHT` | off | Also process files already at the target height (re-encoded at the output frame rate). |
 | `--overwrite` | `VRES_OVERWRITE` | off | Replace existing output files instead of skipping them. |
 | `-q, --quiet` | `VRES_QUIET` | off | Only print errors. |
 | `--json` | `VRES_JSON` | off | Print a JSON summary to stdout when done (status lines move to stderr). |
 
 With `--json`, stdout contains only an object with `converted`, `skipped` and `failed` lists. Each entry has `src` and `dst`; skipped entries add a `reason` (`matches_output_format`, `too_short` with `height`/`target`, `already_target_height`, or `output_exists`), and failed entries add an `error` message.
 
-Files are skipped when they're shorter than the target height (no upscaling), when the output already exists, or when they look like a previous output (e.g. `clip_720.mp4`).
+Files are skipped when they're shorter than the target height (no upscaling), when they're already at the target height (unless `--include-same-height`), when the output already exists, or when they look like a previous output (e.g. `clip_720.mp4`).
 
 ## Clean up sources
 

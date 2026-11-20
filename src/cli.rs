@@ -90,6 +90,11 @@ pub struct ResizeArgs {
     #[arg(long, env = "VRES_INCLUDE_OUTPUTS")]
     pub include_outputs: bool,
 
+    /// Also process input files already at the target height (re-encoded at
+    /// the output frame rate); these are skipped by default
+    #[arg(long, env = "VRES_INCLUDE_SAME_HEIGHT")]
+    pub include_same_height: bool,
+
     /// Overwrite existing output files instead of skipping them
     #[arg(long, env = "VRES_OVERWRITE")]
     pub overwrite: bool,
@@ -102,6 +107,7 @@ impl ResizeArgs {
             .builder()
             .fps(self.fps)
             .include_outputs(self.include_outputs)
+            .include_same_height(self.include_same_height)
             .overwrite(self.overwrite)
             .build()
     }
