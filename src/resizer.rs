@@ -23,6 +23,7 @@ pub struct Resizer {
     recursive: bool,
     include_outputs: bool,
     include_same_height: bool,
+    allow_upscale: bool,
     overwrite: bool,
     output_pattern: Regex,
 }
@@ -154,7 +155,7 @@ impl Resizer {
         }
 
         let probe = ffmpeg::probe(src)?;
-        if probe.height < self.height {
+        if probe.height < self.height && !self.allow_upscale {
             return Ok(Some(SkipReason::TooShort {
                 height: probe.height,
                 target: self.height,
@@ -199,6 +200,7 @@ pub struct ResizerBuilder {
     recursive: bool,
     include_outputs: bool,
     include_same_height: bool,
+    allow_upscale: bool,
     overwrite: bool,
 }
 
@@ -212,6 +214,7 @@ impl Default for ResizerBuilder {
             recursive: false,
             include_outputs: false,
             include_same_height: false,
+            allow_upscale: false,
             overwrite: false,
         }
     }
@@ -264,6 +267,12 @@ impl ResizerBuilder {
         self
     }
 
+    /// Also process inputs shorter than the target height, upscaling them.
+    pub fn allow_upscale(mut self, allow_upscale: bool) -> Self {
+        self.allow_upscale = allow_upscale;
+        self
+    }
+
     /// Overwrite existing output files instead of skipping them.
     pub fn overwrite(mut self, overwrite: bool) -> Self {
         self.overwrite = overwrite;
@@ -285,6 +294,7 @@ impl ResizerBuilder {
             recursive: self.recursive,
             include_outputs: self.include_outputs,
             include_same_height: self.include_same_height,
+            allow_upscale: self.allow_upscale,
             overwrite: self.overwrite,
             output_pattern,
         })

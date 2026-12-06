@@ -9,7 +9,7 @@ pub enum SkipReason {
     /// The file name matches the output format at the target height, so it is
     /// most likely a previous output.
     MatchesOutputFormat,
-    /// The source is shorter than the target height; videos are never upscaled.
+    /// The source is shorter than the target height; skipped unless upscaling is allowed.
     TooShort { height: u32, target: u32 },
     /// The source is already at the target height.
     AlreadyTargetHeight,
