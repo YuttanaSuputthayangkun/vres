@@ -4,7 +4,7 @@ mod console;
 
 use std::process::ExitCode;
 
-use clap::Parser;
+use clap::{CommandFactory, Parser};
 
 use cli::{Cli, Command, ResizeArgs};
 use console::Console;
@@ -15,8 +15,18 @@ fn main() -> ExitCode {
     let cli = Cli::parse();
     match &cli.command {
         Some(Command::Clean(args)) => clean::run(args),
+        Some(Command::Completions { shell }) => {
+            completions(*shell);
+            ExitCode::SUCCESS
+        }
         None => resize(&cli.resize),
     }
+}
+
+fn completions(shell: clap_complete::Shell) {
+    let mut cmd = Cli::command();
+    let name = cmd.get_name().to_owned();
+    clap_complete::generate(shell, &mut cmd, name, &mut std::io::stdout());
 }
 
 fn resize(args: &ResizeArgs) -> ExitCode {

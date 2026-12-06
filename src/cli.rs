@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use clap::{Args, Parser, Subcommand};
+use clap::{Args, Parser, Subcommand, ValueHint};
 use vres::{BuildError, Resizer, ResizerBuilder};
 
 /// Resize videos to a given height with ffmpeg, preserving aspect ratio.
@@ -28,13 +28,26 @@ pub enum Command {
     /// Use the same --height, --format and --output as the resize run so the
     /// outputs are found. Asks for confirmation unless --yes is given.
     Clean(CleanArgs),
+
+    /// Print a shell completion script to stdout.
+    ///
+    /// Examples:
+    ///   PowerShell: vres completions powershell | Out-String | Invoke-Expression
+    ///   Bash:       vres completions bash > ~/.local/share/bash-completion/completions/vres
+    ///   Zsh:        vres completions zsh > ~/.zfunc/_vres
+    ///   Fish:       vres completions fish > ~/.config/fish/completions/vres.fish
+    #[command(verbatim_doc_comment)]
+    Completions {
+        /// Shell to generate completions for
+        shell: clap_complete::Shell,
+    },
 }
 
 /// Options shared by resizing and `clean`.
 #[derive(Debug, Args)]
 pub struct CommonArgs {
     /// Video files and/or directories to process
-    #[arg(required = true)]
+    #[arg(required = true, value_hint = ValueHint::AnyPath)]
     pub inputs: Vec<PathBuf>,
 
     /// Target height in pixels (odd values are bumped to the next even number)
@@ -42,7 +55,7 @@ pub struct CommonArgs {
     pub height: u32,
 
     /// Output directory [default: same directory as each source]
-    #[arg(short, long, env = "VRES_OUTPUT")]
+    #[arg(short, long, env = "VRES_OUTPUT", value_hint = ValueHint::DirPath)]
     pub output: Option<PathBuf>,
 
     /// Output file name format; supports {source_name} and {height}
